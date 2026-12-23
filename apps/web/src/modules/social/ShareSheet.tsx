@@ -147,8 +147,8 @@ export const ShareSheet: ModalComponent<ShareSheetProps> = ({ photo, blobSrc, di
   )
 
   return (
-    <div className="w-full text-base">
-      <div className="mb-4">
+    <div className="w-full min-w-0 text-base">
+      <div className="mb-4 pr-7">
         <div className="min-w-0">
           <p className="mb-0.5 text-xs font-medium text-white/50">{t('photo.share.title')}</p>
           <div className="truncate text-lg font-semibold text-white">{shareTitle}</div>
@@ -160,8 +160,8 @@ export const ShareSheet: ModalComponent<ShareSheetProps> = ({ photo, blobSrc, di
         <div className="flex items-center justify-between">
           <p className="text-xs font-medium text-white/50">{t('photo.share.link')}</p>
         </div>
-        <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-white">
-          <span className="flex-1 truncate text-xs">{shareLink}</span>
+        <div className="flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-white">
+          <span className="min-w-0 flex-1 truncate text-xs">{shareLink}</span>
 
           <CopyButton onCopy={handleCopyLink} />
         </div>
@@ -169,9 +169,14 @@ export const ShareSheet: ModalComponent<ShareSheetProps> = ({ photo, blobSrc, di
 
       <div className="mb-4 space-y-2">
         <p className="text-xs font-medium text-white/50">{t('photo.share.preview')}</p>
-        <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black/40">
-          {/* Fixed aspect ratio placeholder to prevent CLS */}
-          <div className="w-full" style={{ aspectRatio: previewAspectRatio }}>
+        <div className="relative flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black/40 [--share-preview-max-h:38dvh] sm:[--share-preview-max-h:min(50dvh,500px)]">
+          <div
+            className="relative max-w-full"
+            style={{
+              aspectRatio: previewAspectRatio,
+              width: `min(100%, calc(var(--share-preview-max-h) * ${previewAspectRatio}))`,
+            }}
+          >
             {isPreviewLoading && (
               <div className="absolute inset-0 flex items-center justify-center bg-white/5">
                 <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-white/60" />
@@ -181,7 +186,7 @@ export const ShareSheet: ModalComponent<ShareSheetProps> = ({ photo, blobSrc, di
               src={previewImageUrl}
               alt={photo.title}
               className={clsxm(
-                'h-full w-full object-cover transition-opacity duration-300',
+                'h-full w-full object-contain transition-opacity duration-300',
                 isPreviewLoading ? 'opacity-0' : 'opacity-100',
               )}
               loading="lazy"
@@ -196,9 +201,9 @@ export const ShareSheet: ModalComponent<ShareSheetProps> = ({ photo, blobSrc, di
         <p className="text-xs font-medium text-white/50">{t('photo.share.actions')}</p>
         <div
           className={clsxm(
-            'grid gap-2',
-            actionColumns === 6 && 'grid-cols-6',
-            actionColumns === 5 && 'grid-cols-5',
+            'grid grid-cols-3 gap-2',
+            actionColumns === 6 && 'sm:grid-cols-6',
+            actionColumns === 5 && 'sm:grid-cols-5',
           )}
         >
           {/* Native share button (if available) */}
@@ -240,7 +245,7 @@ export const ShareSheet: ModalComponent<ShareSheetProps> = ({ photo, blobSrc, di
   )
 }
 
-ShareSheet.contentClassName = 'max-w-3xl w-full z-1000000'
+ShareSheet.contentClassName = 'max-h-[calc(100dvh-2rem)] max-w-3xl overflow-y-auto overscroll-contain z-1000000'
 ShareSheet.displayName = 'ShareSheet'
 
 async function downloadFile(url: string, filename: string) {

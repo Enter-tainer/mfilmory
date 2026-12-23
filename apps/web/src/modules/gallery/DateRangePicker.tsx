@@ -139,5 +139,5 @@ export const DateRangePicker: ModalComponent = ({ dismiss }) => {
   )
 }
 
-DateRangePicker.contentClassName = 'max-w-md w-full'
+DateRangePicker.contentClassName = 'max-w-md'
 DateRangePicker.displayName = 'DateRangePicker'
