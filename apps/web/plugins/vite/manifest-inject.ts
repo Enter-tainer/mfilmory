@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 
+import { escapeJsonForScript } from '@afilmory/utils/escape-json-for-script'
 import type { Plugin } from 'vite'
 
 import { MANIFEST_PATH } from './__internal__/constants'
@@ -225,7 +226,10 @@ export function manifestInjectPlugin(): Plugin {
 
       if (mode === 'inline') {
         const { text } = readManifest()
-        return html.replace(MANIFEST_PLACEHOLDER, `<script id="manifest">window.__MANIFEST__ = ${text};</script>`)
+        return html.replace(
+          MANIFEST_PLACEHOLDER,
+          () => `<script id="manifest">window.__MANIFEST__ = ${escapeJsonForScript(text)};</script>`,
+        )
       }
 
       // 外置：HTML 里只留 URL + 一条 preload，让 JSON 和 HTML/CSS/JS 并行下载
@@ -237,10 +241,10 @@ export function manifestInjectPlugin(): Plugin {
         // 首屏缩略图先于 manifest/JS 开始下载（LCP 主要靠这条）
         buildThumbnailPreloads(photos),
         `<link rel="preload" href="${url}" as="fetch" crossorigin="anonymous">`,
-        `<script id="manifest">window.__MANIFEST__=null;window.__MANIFEST_URL__=${JSON.stringify(url)}</script>`,
+        `<script id="manifest">window.__MANIFEST__=null;window.__MANIFEST_URL__=${escapeJsonForScript(JSON.stringify(url))}</script>`,
       ].join('')
 
-      return html.replace(MANIFEST_PLACEHOLDER, tags)
+      return html.replace(MANIFEST_PLACEHOLDER, () => tags)
     },
   }
 }
