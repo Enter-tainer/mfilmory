@@ -58,13 +58,13 @@ walking *down a family*, never by picking a different hue.
 
 1. **Site level.** `siteConfig.accentColor` is injected as `--color-accent` / `--color-primary`
    / `--color-secondary` by an inline `<style>` in `apps/web/src/pages/(main)/layout.sync.tsx`.
-   The fallback when unset is `#007aff` (the daisyUI `dark` theme block in `tailwind.css`).
+   The fallback when unset is `#86c9ae` (the daisyUI `dark` theme block in `tailwind.css`).
 2. **Photo level.** `apps/web/src/lib/color.ts` extracts a dominant colour from the photo's
    thumbhash and passes it through `clampAccentContrast()`, which forces the WCAG contrast ratio
    against `#1c1c1e` into the band **2.2 – 4.5** — bright enough to read, dim enough not to
    compete with the photo.
 
-Consume it as `accent`: `bg-accent`, `text-accent`, `border-accent/20`. Never hardcode `#007aff`.
+Consume it as `accent`: `bg-accent`, `text-accent`, `border-accent/20`, `text-accent-content`. Never hardcode the accent hex.
 
 ### 2.3 Accent appears at low opacity
 

@@ -3,7 +3,7 @@
   "title": "My Gallery",
   "description": "A static photo gallery built with mfilmory.",
   "url": "https://gallery.example.com/",
-  "accentColor": "#007bff",
+  "accentColor": "#86c9ae",
   "viewer": {
     "regions": {
       "accentSource": "system",
