@@ -1,11 +1,12 @@
 {
   "name": "@afilmory/utils",
   "type": "module",
-  "sideEffects": false,
   "version": "0.0.1",
   "private": true,
+  "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
+    "./escape-json-for-script": "./src/escape-json-for-script.ts",
     "./*": "./src/*"
   },
   "dependencies": {
