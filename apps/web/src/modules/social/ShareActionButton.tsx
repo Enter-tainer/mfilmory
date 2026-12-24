@@ -24,7 +24,7 @@ export const ShareActionButton = ({
       onClick={onClick}
       disabled={disabled}
       className={clsxm(
-        'glassmorphic-btn flex flex-col items-center gap-1.5 rounded border-white/10 bg-white/5 px-2 py-2.5 text-xs text-white/80',
+        'glassmorphic-btn flex min-w-0 flex-col items-center gap-1.5 rounded border-white/10 bg-white/5 px-2 py-2.5 text-xs text-white/80',
         'transition-all duration-200',
         'hover:border-white/20 hover:bg-white/8 hover:text-white',
         'disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-white/10 disabled:hover:bg-white/5',

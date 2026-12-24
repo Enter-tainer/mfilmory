@@ -54,7 +54,7 @@ export function ModalWrapper({ item }: { item: ModalItem }) {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
-        className={clsxm('w-full max-w-md', contentClassName)}
+        className={clsxm('max-w-md', contentClassName)}
         onAnimationComplete={handleAnimationComplete}
         dismissOnOutsideClick={item.dismissOnOutsideClick ?? dismissOnOutsideClick}
         {...restContentConfig}
